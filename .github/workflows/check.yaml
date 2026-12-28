@@ -1,0 +1,21 @@
+name: Source and documentation checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: python -m compileall -q custom_components/entitypilot_openrouter
+      - run: python tools/check_release.py
+      - run: |
+          for f in custom_components/entitypilot_openrouter/frontend/*.js; do
+            node --input-type=module --check < "$f"
+          done

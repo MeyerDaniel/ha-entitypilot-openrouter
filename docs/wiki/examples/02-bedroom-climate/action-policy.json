@@ -1,0 +1,40 @@
+{
+  "mode": "agent",
+  "actions": {
+    "co2_analysis": {
+      "entity_id": "input_text.example_climate_co2_analysis",
+      "type": "text",
+      "min_length": 1,
+      "max_length": 255,
+      "pattern": "[^\\r\\n]{1,255}"
+    },
+    "co2_alert": {
+      "entity_id": "input_boolean.example_climate_co2_alert",
+      "type": "boolean"
+    },
+    "temperature_analysis": {
+      "entity_id": "input_text.example_climate_temperature_analysis",
+      "type": "text",
+      "min_length": 1,
+      "max_length": 255,
+      "pattern": "[^\\r\\n]{1,255}"
+    },
+    "temperature_alert": {
+      "entity_id": "input_boolean.example_climate_temperature_alert",
+      "type": "boolean"
+    },
+    "humidity_analysis": {
+      "entity_id": "input_text.example_climate_humidity_analysis",
+      "type": "text",
+      "min_length": 1,
+      "max_length": 255,
+      "pattern": "[^\\r\\n]{1,255}"
+    },
+    "humidity_alert": {
+      "entity_id": "input_boolean.example_climate_humidity_alert",
+      "type": "boolean"
+    }
+  },
+  "approval": "human",
+  "expires_minutes": 60
+}

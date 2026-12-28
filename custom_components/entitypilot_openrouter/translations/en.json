@@ -1,0 +1,449 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Configure EntityPilot",
+        "data": {
+          "name": "Assistant name",
+          "base_url": "API URL",
+          "api_token": "OpenRouter API key"
+        },
+        "data_description": {
+          "name": "Give each agent a distinct purpose-based name, such as Bedroom heating or Climate assessment. EntityPilot is an independent community project, not the official OpenRouter integration.",
+          "base_url": "Endpoint for OpenRouter requests. Default: https://openrouter.ai/api/v1. Change only if using a compatible gateway.",
+          "api_token": "Secret OpenRouter API key. Stored by Home Assistant; not included in request-capture files."
+        },
+        "description": "\n\n[More details](https://github.com/MeyerDaniel/ha-entitypilot-openrouter/wiki/Getting-Started#api-key)"
+      },
+      "current_states": {
+        "title": "1 · Current-state entities",
+        "description": "Select entities whose latest Home Assistant state and attributes should be included in each request. You may leave this empty if you select one or more Recorder-history entities on the next page.\n\n[More details](https://github.com/MeyerDaniel/ha-entitypilot-openrouter/wiki/Context)",
+        "data": {
+          "state_entities": "Current-state entities"
+        },
+        "data_description": {
+          "state_entities": "Send their latest known values and attributes. Does not send past Recorder changes. Optional if history entities are selected."
+        }
+      },
+      "history_entities": {
+        "title": "2 · Recorder history entities",
+        "description": "Choose entities for which every Recorder state record in a selected time window should be sent, along with their latest state. Leave empty to send only current states. At least one entity must be selected across these two pages.\n\n[More details](https://github.com/MeyerDaniel/ha-entitypilot-openrouter/wiki/Context)",
+        "data": {
+          "history_entities": "Entities with full Recorder history"
+        },
+        "data_description": {
+          "history_entities": "Each chosen entity includes latest state plus unsampled Recorder records. Can produce large requests and consume more tokens."
+        }
+      },
+      "history_window": {
+        "title": "3 · Recorder history window",
+        "description": "Shown only when you have selected history entities. Current-state-only assistants do not need a window.\n\n[More details](https://github.com/MeyerDaniel/ha-entitypilot-openrouter/wiki/Context#recorder-time-range)",
+        "data": {
+          "history_window": "Default Recorder history window"
+        },
+        "data_description": {
+          "history_window": "How far back to read Recorder records. Default: -4h (last four hours). Also accepts -1d, today, yesterday, this_week or supported absolute intervals. May be overridden per Ask action."
+        }
+      },
+      "prompt": {
+        "title": "Request instructions",
+        "data": {
+          "prompt": "Prompt / instructions"
+        },
+        "data_description": {
+          "prompt": "Explain what the AI should analyze, how to use the selected entity states/history, and what to return. Home Assistant Jinja templates are rendered before the request."
+        },
+        "description": "\n\n[More details](https://github.com/MeyerDaniel/ha-entitypilot-openrouter/wiki/Prompt)"
+      },
+      "response_format": {
+        "title": "Response format · JSON Schema",
+        "data": {
+          "response_format": "JSON Schema"
+        },
+        "data_description": {
+          "response_format": "Describe the exact JSON fields and value types the AI must return. This validates the response but does not grant permission to change Home Assistant entities."
+        },
+        "description": "\n\n[More details](https://github.com/MeyerDaniel/ha-entitypilot-openrouter/wiki/Response-Schema)"
+      },
+      "generation": {
+        "title": "AI answer style and reasoning",
+        "description": "Choose which AI-generation settings to send to OpenRouter. Each Include switch is independent. The slider/dropdown values are suggested starting points; a setting with its switch OFF is not sent. Supported settings vary by model.\n\n[More details](https://github.com/MeyerDaniel/ha-entitypilot-openrouter/wiki/Model-Selection)",
+        "data": {
+          "temperature_enabled": "Include Temperature in request",
+          "temperature": "Temperature · consistency versus variety",
+          "top_p_enabled": "Include Top P in request",
+          "top_p": "Top P · range of likely next words",
+          "top_k_enabled": "Include Top K in request",
+          "top_k": "Top K · number of possible next words",
+          "reasoning_enabled": "Include reasoning effort in request",
+          "reasoning": "Reasoning effort · thinking time"
+        },
+        "data_description": {
+          "temperature_enabled": "ON sends the Temperature slider value to OpenRouter. OFF lets the selected model use its own default. Leave OFF unless you specifically want to tune output consistency.",
+          "temperature": "Default slider value: 0.2. Lower: more repeatable wording; higher: more variety and sometimes less reliable structured output. This is not a temperature sensor or confidence rating.",
+          "top_p_enabled": "ON sends Top P. OFF lets the model choose its normal behavior. Often tune either Temperature or Top P, not both.",
+          "top_p": "Default slider value: 1.0. Near 1 uses a broad range of likely next-word choices; lower values narrow those choices. This does NOT mean the answer has a 100% chance of being right.",
+          "top_k_enabled": "ON sends Top K. OFF skips this parameter, which helps retain compatibility with models that do not support it.",
+          "top_k": "Default slider value: 40. The model considers up to this many likely next tokens; 1 is extremely restrictive, larger values allow more alternatives.",
+          "reasoning_enabled": "ON requests a specific amount of model reasoning, if supported. OFF sends no reasoning effort parameter.",
+          "reasoning": "Default selection: Medium. Low generally favors faster, lighter reasoning. Medium balances time and effort. High may take longer and use more tokens, without guaranteeing better answers."
+        }
+      },
+      "model_filters": {
+        "title": "Find an AI model",
+        "data": {
+          "pricing": "Model pricing",
+          "model_list": "Model list"
+        },
+        "data_description": {
+          "pricing": "Default: All. Display free and paid models, or limit the selection to one pricing category.",
+          "model_list": "Default: Top 10. Show ten compatible high-usage models according to OpenRouter rankings, or all compatible models."
+        },
+        "description": "\n\n[More details](https://github.com/MeyerDaniel/ha-entitypilot-openrouter/wiki/Model-Selection) | [Discover OpenRouter models](https://openrouter.ai/models)"
+      },
+      "model": {
+        "title": "Select a compatible AI model",
+        "data": {
+          "model": "OpenRouter model"
+        },
+        "data_description": {
+          "model": "Select the AI model that will produce the structured response. Only compatible models that support the enabled request parameters are offered."
+        },
+        "description": "\n\n[More details](https://github.com/MeyerDaniel/ha-entitypilot-openrouter/wiki/Model-Selection) | [Discover OpenRouter models](https://openrouter.ai/models)"
+      },
+      "review": {
+        "title": "Ask and Agent · Approval Process",
+        "description": "Choose Ask for read-only recommendations, or Agent for locally validated actions. In Agent mode, Human Approval waits for a person, while No Approval automatically submits permitted actions. Only a validated status=adjust response can propose actions.\n\n[Approval & Actions guide](https://github.com/MeyerDaniel/ha-entitypilot-openrouter/wiki/Action-Policy)",
+        "data": {
+          "agent_mode": "Mode",
+          "approval_process": "Approval Process",
+          "approval_timeout_hours": "Approval Deadline (Hours)",
+          "validation_actions": "Validated Actions · YAML Allowlist"
+        },
+        "data_description": {
+          "agent_mode": "Ask: analyze and show recommendations without any write process. Agent: evaluate configured actions for possible execution.",
+          "approval_process": "Human Approval: wait for an authorized user. No Approval: submit valid, permitted actions automatically.",
+          "approval_timeout_hours": "Only for Agent with Human Approval. Pending proposals expire in 1–168 hours; default 24 hours.",
+          "validation_actions": "YAML action definitions mapping top-level response fields to fixed Home Assistant targets or validated Jinja templates. Ask can preview actions but never execute them."
+        },
+        "error": {
+          "invalid_approval_timeout": "Enter a whole number of hours between 1 and 168.",
+          "retention_shorter_than_approval": "Approval timeout exceeds the configured run retention. Increase retention in Run History & Retention first."
+        }
+      },
+      "execution": {
+        "title": "Connection limits and retries",
+        "description": "Suggested defaults are filled in. They apply when the assistant actually calls OpenRouter, not to the value of Home Assistant sensor readings.\n\n[More details](https://github.com/MeyerDaniel/ha-entitypilot-openrouter/wiki/Operations#operational-settings)",
+        "data": {
+          "connect_timeout": "Connection timeout (seconds)",
+          "response_timeout": "Response timeout (seconds)",
+          "max_retries": "Maximum retries",
+          "retry_delay": "Base delay between retries (seconds)"
+        },
+        "data_description": {
+          "connect_timeout": "Default: 30 seconds. Maximum time to establish a connection to OpenRouter. A slower network might need a higher value.",
+          "response_timeout": "Default: 120 seconds. Maximum time allowed for model response after the connection starts. Reasoning models may need longer.",
+          "max_retries": "Default: 1. Number of additional attempts after a retryable failure. One retry means up to two requests in total.",
+          "retry_delay": "Default: 5 seconds. Pause before the first retry. The integration increases the delay for subsequent retries."
+        }
+      },
+      "run_history": {
+        "title": "Run History & Retention",
+        "description": "Keep a complete, per-agent file-backed archive of AI executions, original model requests, provider replies and approval events. Pending approvals have their own shorter timeout.\n\n[More details](https://github.com/MeyerDaniel/ha-entitypilot-openrouter/wiki/Operations#execution-history)",
+        "data": {
+          "run_history_retention_days": "Keep historical runs (days)"
+        },
+        "data_description": {
+          "run_history_retention_days": "Default 30 days; minimum 1, maximum 90. Run records, requests, responses, and approval events expire together. For manual approval, retention must cover the configured approval timeout."
+        },
+        "error": {
+          "invalid_retention": "Enter an integer from 1 to 90 days.",
+          "shorter_than_approval": "Run retention must be at least as long as the pending approval timeout."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Unable to connect or retrieve OpenRouter model metadata; inspect the key and network connection.",
+      "invalid_window": "The history window is invalid. Try -4h, -1d, today, yesterday or this_week.",
+      "invalid_schema": "Response format must be a valid object JSON Schema.",
+      "no_models": "No ranked model meets every enabled capability. Change parameter requirements or choose All models.",
+      "invalid_model": "The selected model is no longer compatible.",
+      "invalid_action_policy": "Invalid action list or unsafe target restrictions. Use a YAML list with - key:, entity_id and limits. Check logs for details.",
+      "no_entities": "Select at least one current-state entity or one Recorder history entity to continue.",
+      "required_field": "This field cannot be empty."
+    }
+  },
+  "options": {
+    "step": {
+      "user": {
+        "title": "Configure EntityPilot",
+        "data": {
+          "name": "Assistant name",
+          "base_url": "API URL",
+          "api_token": "OpenRouter API key"
+        },
+        "data_description": {
+          "name": "Give each agent a distinct purpose-based name, such as Bedroom heating or Climate assessment. EntityPilot is an independent community project, not the official OpenRouter integration.",
+          "base_url": "Endpoint for OpenRouter requests. Default: https://openrouter.ai/api/v1. Change only if using a compatible gateway.",
+          "api_token": "Secret OpenRouter API key. Stored by Home Assistant; not included in request-capture files."
+        },
+        "description": "\n\n[More details](https://github.com/MeyerDaniel/ha-entitypilot-openrouter/wiki/Getting-Started#api-key)"
+      },
+      "current_states": {
+        "title": "1 · Current-state entities",
+        "description": "Select entities whose latest Home Assistant state and attributes should be included in each request. You may leave this empty if you select one or more Recorder-history entities on the next page.\n\n[More details](https://github.com/MeyerDaniel/ha-entitypilot-openrouter/wiki/Context)",
+        "data": {
+          "state_entities": "Current-state entities"
+        },
+        "data_description": {
+          "state_entities": "Send their latest known values and attributes. Does not send past Recorder changes. Optional if history entities are selected."
+        }
+      },
+      "history_entities": {
+        "title": "2 · Recorder history entities",
+        "description": "Choose entities for which every Recorder state record in a selected time window should be sent, along with their latest state. Leave empty to send only current states. At least one entity must be selected across these two pages.\n\n[More details](https://github.com/MeyerDaniel/ha-entitypilot-openrouter/wiki/Context)",
+        "data": {
+          "history_entities": "Entities with full Recorder history"
+        },
+        "data_description": {
+          "history_entities": "Each chosen entity includes latest state plus unsampled Recorder records. Can produce large requests and consume more tokens."
+        }
+      },
+      "history_window": {
+        "title": "3 · Recorder history window",
+        "description": "Shown only when you have selected history entities. Current-state-only assistants do not need a window.\n\n[More details](https://github.com/MeyerDaniel/ha-entitypilot-openrouter/wiki/Context#recorder-time-range)",
+        "data": {
+          "history_window": "Default Recorder history window"
+        },
+        "data_description": {
+          "history_window": "How far back to read Recorder records. Default: -4h (last four hours). Also accepts -1d, today, yesterday, this_week or supported absolute intervals. May be overridden per Ask action."
+        }
+      },
+      "prompt": {
+        "title": "Request instructions",
+        "data": {
+          "prompt": "Prompt / instructions"
+        },
+        "data_description": {
+          "prompt": "Explain what the AI should analyze, how to use the selected entity states/history, and what to return. Home Assistant Jinja templates are rendered before the request."
+        },
+        "description": "\n\n[More details](https://github.com/MeyerDaniel/ha-entitypilot-openrouter/wiki/Prompt)"
+      },
+      "response_format": {
+        "title": "Response format · JSON Schema",
+        "data": {
+          "response_format": "JSON Schema"
+        },
+        "data_description": {
+          "response_format": "Describe the exact JSON fields and value types the AI must return. This validates the response but does not grant permission to change Home Assistant entities."
+        },
+        "description": "\n\n[More details](https://github.com/MeyerDaniel/ha-entitypilot-openrouter/wiki/Response-Schema)"
+      },
+      "generation": {
+        "title": "AI answer style and reasoning",
+        "description": "Choose which AI-generation settings to send to OpenRouter. Each Include switch is independent. The slider/dropdown values are suggested starting points; a setting with its switch OFF is not sent. Supported settings vary by model.\n\n[More details](https://github.com/MeyerDaniel/ha-entitypilot-openrouter/wiki/Model-Selection)",
+        "data": {
+          "temperature_enabled": "Include Temperature in request",
+          "temperature": "Temperature · consistency versus variety",
+          "top_p_enabled": "Include Top P in request",
+          "top_p": "Top P · range of likely next words",
+          "top_k_enabled": "Include Top K in request",
+          "top_k": "Top K · number of possible next words",
+          "reasoning_enabled": "Include reasoning effort in request",
+          "reasoning": "Reasoning effort · thinking time"
+        },
+        "data_description": {
+          "temperature_enabled": "ON sends the Temperature slider value to OpenRouter. OFF lets the selected model use its own default. Leave OFF unless you specifically want to tune output consistency.",
+          "temperature": "Default slider value: 0.2. Lower: more repeatable wording; higher: more variety and sometimes less reliable structured output. This is not a temperature sensor or confidence rating.",
+          "top_p_enabled": "ON sends Top P. OFF lets the model choose its normal behavior. Often tune either Temperature or Top P, not both.",
+          "top_p": "Default slider value: 1.0. Near 1 uses a broad range of likely next-word choices; lower values narrow those choices. This does NOT mean the answer has a 100% chance of being right.",
+          "top_k_enabled": "ON sends Top K. OFF skips this parameter, which helps retain compatibility with models that do not support it.",
+          "top_k": "Default slider value: 40. The model considers up to this many likely next tokens; 1 is extremely restrictive, larger values allow more alternatives.",
+          "reasoning_enabled": "ON requests a specific amount of model reasoning, if supported. OFF sends no reasoning effort parameter.",
+          "reasoning": "Default selection: Medium. Low generally favors faster, lighter reasoning. Medium balances time and effort. High may take longer and use more tokens, without guaranteeing better answers."
+        }
+      },
+      "model_filters": {
+        "title": "Find an AI model",
+        "data": {
+          "pricing": "Model pricing",
+          "model_list": "Model list"
+        },
+        "data_description": {
+          "pricing": "Default: All. Display free and paid models, or limit the selection to one pricing category.",
+          "model_list": "Default: Top 10. Show ten compatible high-usage models according to OpenRouter rankings, or all compatible models."
+        },
+        "description": "\n\n[More details](https://github.com/MeyerDaniel/ha-entitypilot-openrouter/wiki/Model-Selection) | [Discover OpenRouter models](https://openrouter.ai/models)"
+      },
+      "model": {
+        "title": "Select a compatible AI model",
+        "data": {
+          "model": "OpenRouter model"
+        },
+        "data_description": {
+          "model": "Select the AI model that will produce the structured response. Only compatible models that support the enabled request parameters are offered."
+        },
+        "description": "\n\n[More details](https://github.com/MeyerDaniel/ha-entitypilot-openrouter/wiki/Model-Selection) | [Discover OpenRouter models](https://openrouter.ai/models)"
+      },
+      "review": {
+        "title": "Ask and Agent · Approval Process",
+        "description": "Choose Ask for read-only recommendations, or Agent for locally validated actions. In Agent mode, Human Approval waits for a person, while No Approval automatically submits permitted actions. Only a validated status=adjust response can propose actions.\n\n[Approval & Actions guide](https://github.com/MeyerDaniel/ha-entitypilot-openrouter/wiki/Action-Policy)",
+        "data": {
+          "agent_mode": "Mode",
+          "approval_process": "Approval Process",
+          "approval_timeout_hours": "Approval Deadline (Hours)",
+          "validation_actions": "Validated Actions · YAML Allowlist"
+        },
+        "data_description": {
+          "agent_mode": "Ask: analyze and show recommendations without any write process. Agent: evaluate configured actions for possible execution.",
+          "approval_process": "Human Approval: wait for an authorized user. No Approval: submit valid, permitted actions automatically.",
+          "approval_timeout_hours": "Only for Agent with Human Approval. Pending proposals expire in 1–168 hours; default 24 hours.",
+          "validation_actions": "YAML action definitions mapping top-level response fields to fixed Home Assistant targets or validated Jinja templates. Ask can preview actions but never execute them."
+        },
+        "error": {
+          "invalid_approval_timeout": "Enter a whole number of hours between 1 and 168.",
+          "retention_shorter_than_approval": "Approval timeout exceeds the configured run retention. Increase retention in Run History & Retention first."
+        }
+      },
+      "execution": {
+        "title": "Connection limits and retries",
+        "description": "Suggested defaults are filled in. They apply when the assistant actually calls OpenRouter, not to the value of Home Assistant sensor readings.\n\n[More details](https://github.com/MeyerDaniel/ha-entitypilot-openrouter/wiki/Operations#operational-settings)",
+        "data": {
+          "connect_timeout": "Connection timeout (seconds)",
+          "response_timeout": "Response timeout (seconds)",
+          "max_retries": "Maximum retries",
+          "retry_delay": "Base delay between retries (seconds)"
+        },
+        "data_description": {
+          "connect_timeout": "Default: 30 seconds. Maximum time to establish a connection to OpenRouter. A slower network might need a higher value.",
+          "response_timeout": "Default: 120 seconds. Maximum time allowed for model response after the connection starts. Reasoning models may need longer.",
+          "max_retries": "Default: 1. Number of additional attempts after a retryable failure. One retry means up to two requests in total.",
+          "retry_delay": "Default: 5 seconds. Pause before the first retry. The integration increases the delay for subsequent retries."
+        }
+      },
+      "connection": {
+        "title": "Configure EntityPilot",
+        "data": {
+          "name": "Assistant name",
+          "base_url": "API URL",
+          "api_token": "OpenRouter API key"
+        },
+        "data_description": {
+          "name": "Give each agent a distinct purpose-based name, such as Bedroom heating or Climate assessment. EntityPilot is an independent community project, not the official OpenRouter integration.",
+          "base_url": "Endpoint for OpenRouter requests. Default: https://openrouter.ai/api/v1. Change only if using a compatible gateway.",
+          "api_token": "Secret OpenRouter API key. Stored by Home Assistant; not included in request-capture files."
+        },
+        "description": "\n\n[More details](https://github.com/MeyerDaniel/ha-entitypilot-openrouter/wiki/Getting-Started#api-key)"
+      },
+      "init": {
+        "title": "Edit EntityPilot settings",
+        "menu_options": {
+          "connection": "Connection & identity",
+          "current_states": "Current-state entities",
+          "history_entities": "Recorder history entities",
+          "history_window": "History window",
+          "prompt": "Analysis instructions",
+          "response_format": "Response JSON schema",
+          "generation": "AI generation",
+          "model_filters": "Model discovery filters",
+          "model": "OpenRouter model",
+          "review": "Validation & approval",
+          "execution": "Network & execution",
+          "run_history": "Run History & Retention"
+        }
+      },
+      "run_history": {
+        "title": "Run History & Retention",
+        "description": "Keep a complete, per-agent file-backed archive of AI executions, original model requests, provider replies and approval events. Pending approvals have their own shorter timeout.\n\n[More details](https://github.com/MeyerDaniel/ha-entitypilot-openrouter/wiki/Operations#execution-history)",
+        "data": {
+          "run_history_retention_days": "Keep historical runs (days)"
+        },
+        "data_description": {
+          "run_history_retention_days": "Default 30 days; minimum 1, maximum 90. Run records, requests, responses, and approval events expire together. For manual approval, retention must cover the configured approval timeout."
+        },
+        "error": {
+          "invalid_retention": "Enter an integer from 1 to 90 days.",
+          "shorter_than_approval": "Run retention must be at least as long as the pending approval timeout."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Unable to connect or retrieve OpenRouter model metadata; inspect the key and network connection.",
+      "invalid_window": "The history window is invalid. Try -4h, -1d, today, yesterday or this_week.",
+      "invalid_schema": "Response format must be a valid object JSON Schema.",
+      "no_models": "No ranked model meets every enabled capability. Change parameter requirements or choose All models.",
+      "invalid_model": "The selected model is no longer compatible.",
+      "invalid_action_policy": "Invalid action list or unsafe target restrictions. Use a YAML list with - key:, entity_id and limits. Check logs for details.",
+      "no_entities": "Select at least one current-state entity or one Recorder history entity to continue.",
+      "required_field": "This field cannot be empty."
+    }
+  },
+  "services": {
+    "ask": {
+      "name": "Ask",
+      "description": "Execute the saved assistant configuration with optional relative or absolute historical window and request-capture override.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Assistant",
+          "description": "Target EntityPilot assistant configuration entry."
+        },
+        "prompt": {
+          "name": "Prompt override",
+          "description": "One-run instructions. Home Assistant Jinja templates are supported."
+        },
+        "window": {
+          "name": "History window override",
+          "description": "Override the Recorder history window when this assistant has history entities, for example -2h or yesterday. Ignored for current-state-only assistants."
+        },
+        "start": {
+          "name": "Absolute start",
+          "description": "Timezone-aware ISO8601 start timestamp."
+        },
+        "end": {
+          "name": "Absolute end",
+          "description": "Timezone-aware ISO8601 end timestamp."
+        },
+        "capture_request": {
+          "name": "Capture outgoing request",
+          "description": "Save the complete request JSON and prompt locally without the API key."
+        }
+      }
+    },
+    "refresh_budget": {
+      "name": "Refresh budget",
+      "description": "Refresh the OpenRouter budget associated with the selected assistant.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Assistant",
+          "description": "Target EntityPilot assistant configuration entry."
+        }
+      }
+    },
+    "approve": {
+      "name": "Approve suggested changes",
+      "description": "An administrator submits exactly the validated pending proposal (mode: manual only).",
+      "fields": {
+        "config_entry_id": {
+          "name": "Assistant",
+          "description": "Target EntityPilot assistant."
+        },
+        "proposal_id": {
+          "name": "Proposal ID"
+        }
+      }
+    },
+    "reject": {
+      "name": "Reject suggested changes",
+      "description": "An administrator rejects a pending manual proposal, without any writes.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Assistant",
+          "description": "Target EntityPilot assistant."
+        },
+        "proposal_id": {
+          "name": "Proposal ID"
+        }
+      }
+    }
+  }
+}

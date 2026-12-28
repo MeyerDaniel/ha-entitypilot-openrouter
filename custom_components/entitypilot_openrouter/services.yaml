@@ -1,0 +1,113 @@
+ask:
+  name: Ask
+  description: >-
+    Execute the assistant using its saved configuration and optional one-run
+    time window overrides. Returns the complete validated JSON
+    response, validation/approval result, exact window and usage statistics.
+    Administrator-only for direct user calls; configured automations may run
+    with a system context.
+  fields:
+    config_entry_id:
+      name: Assistant
+      required: true
+      selector:
+        config_entry:
+          integration: entitypilot_openrouter
+    window:
+      name: History window override
+      description: >-
+        Examples -2h, -1d, today, yesterday, this_week,
+        daily@08:00-10:00, or timezone-aware ISO start/end interval.
+      selector:
+        text:
+    start:
+      name: Start (absolute)
+      description: ISO-8601 with offset; e.g. 2026-11-08T00:00:00+01:00 (start) and 2026-11-15T00:00:00+01:00 (end). Supply both.
+      selector:
+        text:
+    end:
+      name: End (absolute)
+      description: ISO-8601 with offset; e.g. 2026-11-08T00:00:00+01:00 (start) and 2026-11-15T00:00:00+01:00 (end). Supply both.
+      selector:
+        text:
+
+refresh_budget:
+  name: Refresh budget
+  description: Refresh the OpenRouter API key's reported budget information. Direct user calls require administrator access.
+  fields:
+    config_entry_id:
+      name: Assistant
+      required: true
+      selector:
+        config_entry:
+          integration: entitypilot_openrouter
+
+approve:
+  name: Approve proposed changes
+  description: >-
+    Manual ADMIN-initiated approval of the exact proposal ID shown in the Review
+    status sensor. This action rejects automation-only contexts and rechecks
+    all current values, device bounds, configured bounds and proposal expiry.
+    It can modify allowlisted numeric, text, and input_boolean entities.
+  fields:
+    config_entry_id:
+      name: Assistant
+      required: true
+      selector:
+        config_entry:
+          integration: entitypilot_openrouter
+    proposal_id:
+      name: Proposal ID
+      required: true
+      selector:
+        text:
+reject:
+  name: Reject proposed changes
+  description: >-
+    Manually reject the specific pending proposal without changing any entity.
+  fields:
+    config_entry_id:
+      name: Assistant
+      required: true
+      selector:
+        config_entry:
+          integration: entitypilot_openrouter
+    proposal_id:
+      name: Proposal ID
+      required: true
+      selector:
+        text:
+
+decide:
+  name: Decide individual proposed changes
+  description: >-
+    Administrator-only, one-shot mixed approval. Supply exactly one approve or
+    reject decision for every parameter in the current pending proposal. Only
+    approved targets are revalidated and submitted. This operation is not a
+    transaction; partial service failures are reported in the review sensor.
+  fields:
+    config_entry_id:
+      name: Assistant
+      required: true
+      selector:
+        config_entry:
+          integration: entitypilot_openrouter
+    proposal_id:
+      name: Proposal ID
+      required: true
+      selector:
+        text:
+    decisions:
+      name: Decisions
+      description: >-
+        List of parameter/decision objects, for example
+        [{parameter: target, decision: approve}, {parameter: offset, decision: reject}].
+      required: true
+      example:
+        - parameter: target
+          decision: approve
+        - parameter: offset
+          decision: reject
+      selector:
+        object:
+

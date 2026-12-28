@@ -1,0 +1,10 @@
+{
+  "status": "adjust",
+  "reason": "All readings are valid; the CO₂ alert threshold is exceeded.",
+  "co2_analysis": "1500 ppm: poor air quality; ventilate promptly if practical. Alert threshold 1200 ppm exceeded.",
+  "temperature_analysis": "20.3°C: within the configured 18–21°C comfort range.",
+  "humidity_analysis": "55%: elevated humidity; monitor moisture and condensation.",
+  "co2_alert": true,
+  "temperature_alert": false,
+  "humidity_alert": false
+}

@@ -1,0 +1,28 @@
+name: Home Assistant runtime smoke tests
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  runtime:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        ha_version: ["2026.11.0", "2026.12.0"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - name: Install matching Home Assistant test runtime
+        run: |
+          python -m pip install "pytest-homeassistant[bluetooth]==${{ matrix.ha_version }}"
+          python -m pip install "jsonschema==4.26.0"
+          python -m pip install "aiogithubapi==26.0.0"
+          # Use the frontend version pinned by the tested Home Assistant release.
+          python -m pip install "$(python -c 'from importlib.util import find_spec; from pathlib import Path; print(next(line for line in (Path(find_spec("homeassistant").origin).parent / "package_constraints.txt").read_text().splitlines() if line.startswith("home-assistant-frontend==")))')"
+      - name: Verify config flow and fresh config-entry lifecycle
+        run: python -c 'import homeassistant; import pytest; raise SystemExit(pytest.main(["ha_tests","-v"]))'

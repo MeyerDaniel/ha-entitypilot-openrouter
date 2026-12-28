@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "base_url": "https://github.com/MeyerDaniel/ha-entitypilot-openrouter/wiki",
+  "main": {
+    "overview": {
+      "page": "Home",
+      "label": "User guide"
+    },
+    "console": {
+      "page": "Operations",
+      "fragment": "agent-console",
+      "label": "Running agents"
+    },
+    "evaluation": {
+      "page": "Operations",
+      "fragment": "agent-evaluation",
+      "label": "Evaluating agents"
+    },
+    "accounts": {
+      "page": "Getting-Started",
+      "fragment": "account-health",
+      "label": "Managing OpenRouter accounts"
+    },
+    "studio": {
+      "page": "Home",
+      "fragment": "configuration-guide",
+      "label": "Configuration guide"
+    },
+    "about": {
+      "page": "Home",
+      "fragment": "what-is-entitypilot",
+      "label": "About EntityPilot"
+    },
+    "run-history": {
+      "page": "Operations",
+      "fragment": "execution-history",
+      "label": "Understanding execution history"
+    }
+  },
+  "studio": {
+    "basics": {
+      "page": "Getting-Started",
+      "fragment": "create-agent",
+      "label": "Create and configure an agent"
+    },
+    "prompt": {
+      "page": "Prompt",
+      "label": "Define your prompt"
+    },
+    "entities": {
+      "page": "Context",
+      "label": "Define your context"
+    },
+    "schema": {
+      "page": "Response-Schema",
+      "label": "Define the expected response"
+    },
+    "policy": {
+      "page": "Action-Policy",
+      "label": "Define your action policy"
+    },
+    "generation": {
+      "page": "Model-Selection",
+      "label": "Choose an AI model"
+    },
+    "settings": {
+      "page": "Operations",
+      "fragment": "operational-settings",
+      "label": "Configure operational settings"
+    },
+    "advanced": {
+      "page": "Examples",
+      "fragment": "complete-json",
+      "label": "Review complete JSON"
+    },
+    "compare": {
+      "page": "Getting-Started",
+      "fragment": "create-agent",
+      "label": "Review and activate configuration"
+    }
+  },
+  "fields": {
+    "reference_resolver": {
+      "page": "Prompt",
+      "fragment": "reference-resolver",
+      "label": "Reference resolver"
+    },
+    "recorder_time_range": {
+      "page": "Context",
+      "fragment": "recorder-time-range",
+      "label": "Shared Recorder Time Range"
+    },
+    "approval_process": {
+      "page": "Action-Policy",
+      "fragment": "approval-process",
+      "label": "Approval process"
+    },
+    "proposal_expiry": {
+      "page": "Action-Policy",
+      "fragment": "proposal-expiry",
+      "label": "Proposal expiration"
+    },
+    "api_key": {
+      "page": "Getting-Started",
+      "fragment": "api-key",
+      "label": "Obtain an OpenRouter API key"
+    },
+    "configuration_examples": {
+      "page": "Examples",
+      "fragment": "configuration-examples",
+      "label": "Configuration examples"
+    },
+    "privacy": {
+      "page": "Privacy-and-Security",
+      "label": "Privacy and security"
+    }
+  }
+}

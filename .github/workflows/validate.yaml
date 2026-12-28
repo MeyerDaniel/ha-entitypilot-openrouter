@@ -1,0 +1,27 @@
+name: Marketplace and integration validation
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  validate-marketplace:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Marketplace repository validation
+        uses: hacs/action@main
+        with:
+          category: integration
+
+  hassfest:
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Home Assistant integration validation
+        uses: home-assistant/actions/hassfest@master

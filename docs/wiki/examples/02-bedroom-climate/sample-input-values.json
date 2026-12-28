@@ -1,0 +1,6 @@
+{
+  "sensor.example_bedroom_temperature": 20.3,
+  "sensor.example_bedroom_humidity": 55,
+  "sensor.example_bedroom_co2": 1500,
+  "input_number.example_co2_alert_threshold": 1200
+}

@@ -1,0 +1,11 @@
+{
+  "status": "adjust",
+  "reason": "Three comparable complete cycles show repeated residual warming; propose testing a small earlier-shutdown rate adjustment on the isolated demonstration helper.",
+  "confidence": 0.82,
+  "dominant_blocker": "none",
+  "min_cooling_rate_for_prediction": 0.08,
+  "min_heating_off_minutes": 10,
+  "min_heating_run_minutes": 30,
+  "min_warming_rate_for_early_off": 0.09,
+  "prediction_horizon_hours": 1.5
+}

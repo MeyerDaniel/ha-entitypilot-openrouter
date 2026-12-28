@@ -1,0 +1,56 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "status": {
+      "type": "string",
+      "enum": [
+        "adjust",
+        "no_change"
+      ]
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1000,
+      "pattern": "^[^\\r\\n]{1,1000}$"
+    },
+    "co2_analysis": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 255,
+      "pattern": "^[^\\r\\n]{1,255}$"
+    },
+    "co2_alert": {
+      "type": "boolean"
+    },
+    "temperature_analysis": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 255,
+      "pattern": "^[^\\r\\n]{1,255}$"
+    },
+    "temperature_alert": {
+      "type": "boolean"
+    },
+    "humidity_analysis": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 255,
+      "pattern": "^[^\\r\\n]{1,255}$"
+    },
+    "humidity_alert": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "status",
+    "reason",
+    "co2_analysis",
+    "co2_alert",
+    "temperature_analysis",
+    "temperature_alert",
+    "humidity_analysis",
+    "humidity_alert"
+  ]
+}

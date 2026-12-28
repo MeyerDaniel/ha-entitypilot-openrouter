@@ -1,0 +1,70 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "status": {
+      "type": "string",
+      "enum": [
+        "adjust",
+        "keep",
+        "insufficient_data"
+      ]
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1000,
+      "pattern": "^[^\\r\\n]{1,1000}$"
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "dominant_blocker": {
+      "type": "string",
+      "enum": [
+        "none",
+        "no_heating_demand",
+        "ventilation_active",
+        "ventilation_recovery",
+        "minimum_off_time",
+        "startup_hold",
+        "temperature_unavailable",
+        "predictive_unavailable",
+        "unknown"
+      ]
+    },
+    "min_cooling_rate_for_prediction": {
+      "type": "number",
+      "description": "Current value or one proposed change; zero only for unavailable values in a non-adjust response."
+    },
+    "min_heating_off_minutes": {
+      "type": "number",
+      "description": "Current value or one proposed change; zero only for unavailable values in a non-adjust response."
+    },
+    "min_heating_run_minutes": {
+      "type": "number",
+      "description": "Current value or one proposed change; zero only for unavailable values in a non-adjust response."
+    },
+    "min_warming_rate_for_early_off": {
+      "type": "number",
+      "description": "Current value or one proposed change; zero only for unavailable values in a non-adjust response."
+    },
+    "prediction_horizon_hours": {
+      "type": "number",
+      "description": "Current value or one proposed change; zero only for unavailable values in a non-adjust response."
+    }
+  },
+  "required": [
+    "status",
+    "reason",
+    "confidence",
+    "dominant_blocker",
+    "min_cooling_rate_for_prediction",
+    "min_heating_off_minutes",
+    "min_heating_run_minutes",
+    "min_warming_rate_for_early_off",
+    "prediction_horizon_hours"
+  ]
+}

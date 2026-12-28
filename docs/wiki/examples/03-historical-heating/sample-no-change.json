@@ -1,0 +1,11 @@
+{
+  "status": "insufficient_data",
+  "reason": "Only one complete comparable cycle is available; no adjustment is justified.",
+  "confidence": 0.2,
+  "dominant_blocker": "unknown",
+  "min_cooling_rate_for_prediction": 0.08,
+  "min_heating_off_minutes": 10,
+  "min_heating_run_minutes": 30,
+  "min_warming_rate_for_early_off": 0.1,
+  "prediction_horizon_hours": 1.5
+}

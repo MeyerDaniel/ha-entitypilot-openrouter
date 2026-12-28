@@ -1,0 +1,30 @@
+{
+  "domain": "entitypilot_openrouter",
+  "name": "EntityPilot",
+  "after_dependencies": [
+    "recorder"
+  ],
+  "categories": [
+    "ai_voice.ai_models"
+  ],
+  "codeowners": [
+    "@MeyerDaniel"
+  ],
+  "config_flow": true,
+  "connectivity": [
+    "cloud"
+  ],
+  "dependencies": [
+    "frontend",
+    "http",
+    "panel_custom"
+  ],
+  "documentation": "https://github.com/MeyerDaniel/ha-entitypilot-openrouter/wiki",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/MeyerDaniel/ha-entitypilot-openrouter/issues",
+  "requirements": [
+    "jsonschema==4.26.0"
+  ],
+  "version": "3.3.15"
+}

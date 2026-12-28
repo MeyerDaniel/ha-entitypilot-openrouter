@@ -1,0 +1,12 @@
+[
+  "sensor.example_room_temperature",
+  "switch.example_heating_activity",
+  "input_boolean.example_heating_eco_mode",
+  "input_number.example_comfort_target",
+  "input_number.example_eco_target",
+  "input_number.example_temperature_tolerance",
+  "binary_sensor.example_ventilation_blocked",
+  "input_boolean.example_predictive_heating_enabled",
+  "input_boolean.example_early_shutdown_enabled",
+  "sensor.example_room_co2"
+]

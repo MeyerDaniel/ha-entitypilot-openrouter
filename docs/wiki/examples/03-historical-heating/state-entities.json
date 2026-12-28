@@ -1,0 +1,7 @@
+[
+  "input_number.example_heating_min_cooling_rate_for_prediction",
+  "input_number.example_heating_min_heating_off_minutes",
+  "input_number.example_heating_min_heating_run_minutes",
+  "input_number.example_heating_min_warming_rate_for_early_off",
+  "input_number.example_heating_prediction_horizon_hours"
+]

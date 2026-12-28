@@ -1,0 +1,12 @@
+{
+  "mode": "ask",
+  "actions": {
+    "translation": {
+      "entity_id": "input_text.example_washer_translation",
+      "type": "text",
+      "min_length": 1,
+      "max_length": 255,
+      "pattern": "[^\\r\\n]{1,255}"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "status": "no_change",
+  "reason": "The CO₂ observation is missing or stale.",
+  "co2_analysis": "Assessment withheld: CO₂ observation is missing or stale.",
+  "temperature_analysis": "Assessment withheld: CO₂ observation is missing or stale.",
+  "humidity_analysis": "Assessment withheld: CO₂ observation is missing or stale.",
+  "co2_alert": false,
+  "temperature_alert": false,
+  "humidity_alert": false
+}

@@ -1,0 +1,42 @@
+"""Offline release validation. This is not an installation or migration script."""
+import json,re
+from pathlib import Path
+from urllib.parse import unquote
+root=Path(__file__).resolve().parent.parent
+docs=root/'docs/wiki'
+component=root/'custom_components/entitypilot_openrouter'
+manifest=json.loads((component/'manifest.json').read_text())
+registry=json.loads((docs/'help-links.json').read_text())
+assert manifest['version']=='3.3.15'
+assert manifest['domain']=='entitypilot_openrouter'
+assert registry['base_url']==manifest['documentation']
+assert not (component/'policy_migration.py').exists()
+assert 'async_migrate_entry' not in (component/'__init__.py').read_text()
+pages=list(docs.glob('*.md'))
+assert len(pages)==11
+count=0
+for scope in ('main','studio','fields'):
+ for key,item in registry[scope].items():
+  page=docs/(item['page']+'.md')
+  assert page.exists(),item
+  if item.get('fragment'):
+   assert f'<a name="{item["fragment"]}"></a>' in page.read_text(),item
+  count+=1
+js=(component/'frontend/help-links.js').read_text()
+routes=json.loads(js.split('export const HELP_LINKS = ',1)[1].split(';\nexport function',1)[0])
+assert routes=={k:registry[k] for k in ('main','studio','fields')}
+assert set(registry['main'])=={'overview','console','run-history','evaluation','accounts','studio','about'}
+assert set(registry['studio'])=={'basics','prompt','entities','schema','policy','generation','settings','advanced','compare'}
+for page in pages:
+ s=page.read_text()
+ for link in re.findall(r'\]\(([^()\n]+)\)|src="([^"]+)"',s):
+  link=next(x for x in link if x)
+  if '://' in link or link.startswith('#'): continue
+  path=unquote(link.split('#',1)[0])
+  assert (page.parent/path).exists(),(page,path)
+  if '#' in link:
+   anchor=link.split('#',1)[1]
+   assert f'<a name="{anchor}">' in (page.parent/path).read_text(),(page,anchor)
+for p in docs.glob('examples/**/*.json'):
+ json.loads(p.read_text())
+print(f'PASS: {len(pages)} wiki chapters, {count} contextual targets, {len(list((docs/"assets").iterdir()))} assets, example JSON, manifest and legacy migration absence')

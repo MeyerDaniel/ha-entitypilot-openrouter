@@ -1,0 +1,6 @@
+[
+  "sensor.example_bedroom_temperature",
+  "sensor.example_bedroom_humidity",
+  "sensor.example_bedroom_co2",
+  "input_number.example_co2_alert_threshold"
+]

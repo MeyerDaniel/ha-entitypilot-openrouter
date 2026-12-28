@@ -1,0 +1,57 @@
+{
+  "name": "New Agent",
+  "model": "",
+  "prompt": "Evaluate the supplied Home Assistant data briefly and factually. Use only the provided values. Return status \"adjust\" only when a concrete adjustment is justified, otherwise \"no_change\"; explain the result in one concise sentence. Return only JSON conforming to the response schema.",
+  "state_entities": [],
+  "history_entities": [],
+  "history_window": "-4h",
+  "response_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "status": {
+        "type": "string",
+        "enum": [
+          "adjust",
+          "no_change"
+        ],
+        "description": "AI decision: 'adjust' proposes a change; other statuses request no change."
+      },
+      "reason": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 255,
+        "description": "Brief explanation of the AI decision, shown in results and approval reviews."
+      }
+    },
+    "required": [
+      "status",
+      "reason"
+    ]
+  },
+  "sampling": {
+    "temperature": null,
+    "top_p": null,
+    "top_k": null
+  },
+  "generation_values": {
+    "temperature": 0.2,
+    "top_p": 1,
+    "top_k": 40,
+    "reasoning": "medium"
+  },
+  "reasoning": "off",
+  "pricing": "all",
+  "model_list": "all",
+  "connect_timeout": 10,
+  "response_timeout": 45,
+  "max_retries": 0,
+  "retry_delay": 0,
+  "capture_request": false,
+  "run_history_retention_days": 30,
+  "description": "",
+  "action_policy": {
+    "mode": "ask",
+    "actions": {}
+  }
+}
