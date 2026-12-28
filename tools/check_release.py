@@ -12,6 +12,26 @@ assert manifest['domain']=='entitypilot_openrouter'
 assert registry['base_url']==manifest['documentation']
 assert not (component/'policy_migration.py').exists()
 assert 'async_migrate_entry' not in (component/'__init__.py').read_text()
+# Native Home Assistant flow translations place errors at the section level,
+# never inside individual steps. Include all literal errors returned by the flow.
+import ast
+flow_tree=ast.parse((component/'config_flow.py').read_text())
+flow_errors={
+ node.value.value for node in ast.walk(flow_tree)
+ if isinstance(node,ast.Assign)
+ and isinstance(node.value,ast.Constant) and isinstance(node.value.value,str)
+ and any(isinstance(t,ast.Subscript) and isinstance(t.value,ast.Name)
+         and t.value.id=='errors' for t in node.targets)
+}|{'no_models'}
+translations=json.loads((component/'translations/en.json').read_text())
+for section in ('config','options'):
+ data=translations[section]
+ assert flow_errors <= data['error'].keys(),(section,flow_errors-data['error'].keys())
+ assert all('error' not in step for step in data['step'].values()),section
+ assert all(isinstance(data['error'][key],str) and data['error'][key].strip()
+            for key in flow_errors),section
+assert {'already_configured','invalid_studio_configuration'} <= translations['config']['abort'].keys()
+assert 'CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)' in (component/'__init__.py').read_text()
 pages=list(docs.glob('*.md'))
 assert len(pages)==11
 count=0
@@ -39,4 +59,4 @@ for page in pages:
    assert f'<a name="{anchor}">' in (page.parent/path).read_text(),(page,anchor)
 for p in docs.glob('examples/**/*.json'):
  json.loads(p.read_text())
-print(f'PASS: {len(pages)} wiki chapters, {count} contextual targets, {len(list((docs/"assets").iterdir()))} assets, example JSON, manifest and legacy migration absence')
+print(f'PASS: {len(pages)} wiki chapters, {count} contextual targets, {len(list((docs/"assets").iterdir()))} assets, example JSON, manifest, config-entry schema, flow translations and legacy migration absence')

@@ -4,7 +4,7 @@
 
 EntityPilot is an independent Home Assistant community integration. It requires Home Assistant 2026.11.0 or later. These versions include the native Marketplace; do not install HACS separately. See [Review and compatibility](Review) for the tested scope.
 
-### Install using the Marketplace (after publication)
+### Install using the Marketplace
 
 [![Open EntityPilot in Home Assistant Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=MeyerDaniel&repository=ha-entitypilot-openrouter&category=integration)
 

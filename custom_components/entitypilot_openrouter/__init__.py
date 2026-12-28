@@ -29,6 +29,9 @@ from .openrouter_accounts import AccountsManager, DATA_KEY as ACCOUNTS_KEY, regi
 
 _LOGGER = logging.getLogger(__name__)
 
+# EntityPilot is configured through config entries, not YAML.
+CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
+
 ASK_SCHEMA = vol.Schema({
     vol.Required("config_entry_id"): cv.string,
     vol.Optional("window"): cv.string,

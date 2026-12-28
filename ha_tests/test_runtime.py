@@ -21,6 +21,29 @@ EXAMPLES = ROOT / 'docs/wiki/examples'
 def example(name):
     return json.loads((EXAMPLES / name / 'agent.json').read_text())
 
+def test_config_entry_only_schema(caplog):
+    """No YAML setup; unrelated Home Assistant config is preserved."""
+    from custom_components.entitypilot_openrouter import CONFIG_SCHEMA
+    config = {"homeassistant": {}, DOMAIN: {}}
+    assert CONFIG_SCHEMA({"homeassistant": {}}) == {"homeassistant": {}}
+    assert CONFIG_SCHEMA(config) == config
+    assert f"The {DOMAIN} integration does not support YAML setup" in caplog.text
+
+
+def test_flow_error_translations_are_global():
+    """HA resolves errors by flow section, not under a flow step."""
+    path = ROOT / "custom_components" / DOMAIN / "translations/en.json"
+    t = json.loads(path.read_text())
+    codes = {"invalid_approval_timeout", "retention_shorter_than_approval",
+             "invalid_retention", "shorter_than_approval"}
+    for section in ("config", "options"):
+        assert codes <= t[section]["error"].keys()
+        assert all(t[section]["error"][code] for code in codes)
+        assert all("error" not in step for step in t[section]["step"].values())
+    assert "invalid_studio_configuration" in t["config"]["abort"]
+    assert "already_configured" in t["config"]["abort"]
+
+
 async def test_user_can_start_config_flow(hass: HomeAssistant):
     result = await hass.config_entries.flow.async_init(DOMAIN, context={"source": "user"})
     assert result["type"] == FlowResultType.FORM

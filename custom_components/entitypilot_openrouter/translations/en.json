@@ -125,10 +125,6 @@
           "approval_process": "Human Approval: wait for an authorized user. No Approval: submit valid, permitted actions automatically.",
           "approval_timeout_hours": "Only for Agent with Human Approval. Pending proposals expire in 1–168 hours; default 24 hours.",
           "validation_actions": "YAML action definitions mapping top-level response fields to fixed Home Assistant targets or validated Jinja templates. Ask can preview actions but never execute them."
-        },
-        "error": {
-          "invalid_approval_timeout": "Enter a whole number of hours between 1 and 168.",
-          "retention_shorter_than_approval": "Approval timeout exceeds the configured run retention. Increase retention in Run History & Retention first."
         }
       },
       "execution": {
@@ -155,10 +151,6 @@
         },
         "data_description": {
           "run_history_retention_days": "Default 30 days; minimum 1, maximum 90. Run records, requests, responses, and approval events expire together. For manual approval, retention must cover the configured approval timeout."
-        },
-        "error": {
-          "invalid_retention": "Enter an integer from 1 to 90 days.",
-          "shorter_than_approval": "Run retention must be at least as long as the pending approval timeout."
         }
       }
     },
@@ -170,7 +162,15 @@
       "invalid_model": "The selected model is no longer compatible.",
       "invalid_action_policy": "Invalid action list or unsafe target restrictions. Use a YAML list with - key:, entity_id and limits. Check logs for details.",
       "no_entities": "Select at least one current-state entity or one Recorder history entity to continue.",
-      "required_field": "This field cannot be empty."
+      "required_field": "This field cannot be empty.",
+      "invalid_approval_timeout": "Enter a whole number of hours between 1 and 168.",
+      "retention_shorter_than_approval": "Approval timeout exceeds the configured run retention. Increase retention in Run History & Retention first.",
+      "invalid_retention": "Enter an integer from 1 to 90 days.",
+      "shorter_than_approval": "Run retention must be at least as long as the pending approval timeout."
+    },
+    "abort": {
+      "already_configured": "An EntityPilot agent with this name already exists.",
+      "invalid_studio_configuration": "The agent configuration or OpenRouter API key is invalid. Review the settings and try again."
     }
   },
   "options": {
@@ -299,10 +299,6 @@
           "approval_process": "Human Approval: wait for an authorized user. No Approval: submit valid, permitted actions automatically.",
           "approval_timeout_hours": "Only for Agent with Human Approval. Pending proposals expire in 1–168 hours; default 24 hours.",
           "validation_actions": "YAML action definitions mapping top-level response fields to fixed Home Assistant targets or validated Jinja templates. Ask can preview actions but never execute them."
-        },
-        "error": {
-          "invalid_approval_timeout": "Enter a whole number of hours between 1 and 168.",
-          "retention_shorter_than_approval": "Approval timeout exceeds the configured run retention. Increase retention in Run History & Retention first."
         }
       },
       "execution": {
@@ -360,10 +356,6 @@
         },
         "data_description": {
           "run_history_retention_days": "Default 30 days; minimum 1, maximum 90. Run records, requests, responses, and approval events expire together. For manual approval, retention must cover the configured approval timeout."
-        },
-        "error": {
-          "invalid_retention": "Enter an integer from 1 to 90 days.",
-          "shorter_than_approval": "Run retention must be at least as long as the pending approval timeout."
         }
       }
     },
@@ -375,7 +367,11 @@
       "invalid_model": "The selected model is no longer compatible.",
       "invalid_action_policy": "Invalid action list or unsafe target restrictions. Use a YAML list with - key:, entity_id and limits. Check logs for details.",
       "no_entities": "Select at least one current-state entity or one Recorder history entity to continue.",
-      "required_field": "This field cannot be empty."
+      "required_field": "This field cannot be empty.",
+      "invalid_approval_timeout": "Enter a whole number of hours between 1 and 168.",
+      "retention_shorter_than_approval": "Approval timeout exceeds the configured run retention. Increase retention in Run History & Retention first.",
+      "invalid_retention": "Enter an integer from 1 to 90 days.",
+      "shorter_than_approval": "Run retention must be at least as long as the pending approval timeout."
     }
   },
   "services": {

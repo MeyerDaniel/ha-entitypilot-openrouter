@@ -2,7 +2,7 @@
 
 *Intelligent analysis. Controlled actions. Full transparency.*
 
-> **First-publication candidate v3.3.15 RC2:** Based on the verified v3.3.14 source. Screenshots show the original interface; contextual Help links are new. This package is for local acceptance testing before publication. See [Review and compatibility](Review.md).
+> **EntityPilot v3.3.15:** Initial public-release baseline, designed for fresh installations. Screenshots show the v3.3.14 interface; contextual Help links were added for v3.3.15. See the GitHub Releases page for release availability. See [Review and compatibility](Review.md).
 
 > **Community integration.** The examples use synthetic entity IDs; substitute your own entities and verify the task in a test environment.
 
