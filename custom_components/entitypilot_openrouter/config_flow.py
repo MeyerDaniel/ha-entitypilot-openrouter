@@ -21,6 +21,7 @@ from .const import (
     DEFAULT_REASONING_EFFORT, DOMAIN, MODEL_LIST_MODES, PRICING_FILTERS,
     REASONING_OPTIONS, REQUIRED_ENTRY_VERSION,
 )
+from .help_links import flow_description_placeholders
 from .model_catalog import eligible_models, model_label, rank_models
 from .openrouter_client import OpenRouterClient, OpenRouterError
 from .response_contract import ContractError, check_schema
@@ -50,6 +51,7 @@ class Wizard:
     def _form(self, step_id: str, fields: dict, errors: dict | None = None):
         return self.async_show_form(
             step_id=step_id, errors=errors or {}, data_schema=vol.Schema(fields),
+            description_placeholders=flow_description_placeholders(step_id),
         )
 
     def _client(self) -> OpenRouterClient:

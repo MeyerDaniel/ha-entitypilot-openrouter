@@ -1,5 +1,7 @@
 """Offline release validation. This is not an installation or migration script."""
 import json,re
+from runpy import run_path
+from string import Formatter
 from pathlib import Path
 from urllib.parse import unquote
 root=Path(__file__).resolve().parent.parent
@@ -31,6 +33,62 @@ for section in ('config','options'):
  assert all(isinstance(data['error'][key],str) and data['error'][key].strip()
             for key in flow_errors),section
 assert {'already_configured','invalid_studio_configuration'} <= translations['config']['abort'].keys()
+# Check all translation strings, not just the first failure reported by
+# hassfest. Native dialogs must receive link destinations from form placeholders.
+url_pattern = re.compile(r"(?:[a-z][a-z0-9+.-]*://|www\.)", re.IGNORECASE)
+key_pattern = re.compile(r"[a-z0-9]+(?:[_-][a-z0-9]+)*")
+help_links = run_path(str(component/'help_links.py'))
+assert help_links['WIKI_BASE_URL'] == registry['base_url']
+flow_pages = help_links['FLOW_HELP_PAGES']
+flow_placeholders = help_links['flow_description_placeholders']
+
+def check_translation_values(value, path):
+ if isinstance(value, dict):
+  for key, child in value.items():
+   assert key_pattern.fullmatch(key), (path, key)
+   check_translation_values(child, f'{path}.{key}')
+ else:
+  assert isinstance(value, str), (path, value)
+  assert value == value.strip(), (path, 'surrounding whitespace')
+  assert not url_pattern.search(value), (path, 'embedded URL')
+  assert not re.search(r'<[^>]+>', value), (path, 'HTML')
+  assert not re.search(r"'\{\w+\}'", value), (path, 'quoted placeholder')
+  assert all(name.isidentifier() and not spec and not conversion
+             for _, name, spec, conversion in Formatter().parse(value)
+             if name is not None), (path, 'invalid placeholder')
+
+for translation_file in sorted((component/'translations').glob('*.json')):
+ data = json.loads(translation_file.read_text())
+ check_translation_values(data, translation_file.name)
+ for section in ('config', 'options'):
+  steps = data[section]['step']
+  expected = set(flow_pages) - ({'connection'} if section == 'config' else set())
+  assert expected <= steps.keys(), (section, expected - steps.keys())
+  for step_id in expected:
+   description = steps[step_id]['description']
+   supplied = flow_placeholders(step_id)
+   used = {name for _, name, _, _ in Formatter().parse(description)
+           if name is not None}
+   assert used == supplied.keys(), (section, step_id, used, supplied.keys())
+   assert f"]({{help_url}})" in description, (section, step_id)
+   page_name, _, fragment = flow_pages[step_id].partition('#')
+   page = docs/(page_name+'.md')
+   assert page.exists(), (step_id, page)
+   if fragment:
+    assert f'<a name="{fragment}"></a>' in page.read_text(), (step_id, fragment)
+   for key in supplied:
+    assert supplied[key] in description.format(**supplied), (step_id, key)
+# Every actual native form is covered, including error-only model forms.
+form_steps = {node.args[0].value for node in ast.walk(flow_tree)
+              if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute)
+              and node.func.attr == '_form' and node.args
+              and isinstance(node.args[0], ast.Constant)}
+assert form_steps == set(flow_pages) - {'connection'}, form_steps
+# All direct first-party actions must use the selected Node-24-compatible major.
+for workflow in (root/'.github/workflows').glob('*.yaml'):
+ for action, version in re.findall(r'uses:\s+actions/(checkout|setup-python|setup-node)@([^\s]+)', workflow.read_text()):
+  assert version == 'v7', (workflow.name, action, version)
+
 assert 'CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)' in (component/'__init__.py').read_text()
 pages=list(docs.glob('*.md'))
 assert len(pages)==11
@@ -59,4 +117,4 @@ for page in pages:
    assert f'<a name="{anchor}">' in (page.parent/path).read_text(),(page,anchor)
 for p in docs.glob('examples/**/*.json'):
  json.loads(p.read_text())
-print(f'PASS: {len(pages)} wiki chapters, {count} contextual targets, {len(list((docs/"assets").iterdir()))} assets, example JSON, manifest, config-entry schema, flow translations and legacy migration absence')
+print(f'PASS: {len(pages)} wiki chapters, {count} contextual targets, {len(list((docs/"assets").iterdir()))} assets, example JSON, manifest, config-entry schema, flow translations, placeholder destinations, CI action versions and legacy migration absence')

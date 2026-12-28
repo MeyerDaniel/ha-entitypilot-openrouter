@@ -10,14 +10,14 @@
         },
         "data_description": {
           "name": "Give each agent a distinct purpose-based name, such as Bedroom heating or Climate assessment. EntityPilot is an independent community project, not the official OpenRouter integration.",
-          "base_url": "Endpoint for OpenRouter requests. Default: https://openrouter.ai/api/v1. Change only if using a compatible gateway.",
+          "base_url": "Endpoint for OpenRouter requests. Keep the prefilled default unless using a compatible gateway.",
           "api_token": "Secret OpenRouter API key. Stored by Home Assistant; not included in request-capture files."
         },
-        "description": "\n\n[More details](https://github.com/MeyerDaniel/ha-entitypilot-openrouter/wiki/Getting-Started#api-key)"
+        "description": "Enter a name and OpenRouter API key for this agent.\n\n[More details]({help_url})"
       },
       "current_states": {
         "title": "1 · Current-state entities",
-        "description": "Select entities whose latest Home Assistant state and attributes should be included in each request. You may leave this empty if you select one or more Recorder-history entities on the next page.\n\n[More details](https://github.com/MeyerDaniel/ha-entitypilot-openrouter/wiki/Context)",
+        "description": "Select entities whose latest Home Assistant state and attributes should be included in each request. You may leave this empty if you select one or more Recorder-history entities on the next page.\n\n[More details]({help_url})",
         "data": {
           "state_entities": "Current-state entities"
         },
@@ -27,7 +27,7 @@
       },
       "history_entities": {
         "title": "2 · Recorder history entities",
-        "description": "Choose entities for which every Recorder state record in a selected time window should be sent, along with their latest state. Leave empty to send only current states. At least one entity must be selected across these two pages.\n\n[More details](https://github.com/MeyerDaniel/ha-entitypilot-openrouter/wiki/Context)",
+        "description": "Choose entities for which every Recorder state record in a selected time window should be sent, along with their latest state. Leave empty to send only current states. At least one entity must be selected across these two pages.\n\n[More details]({help_url})",
         "data": {
           "history_entities": "Entities with full Recorder history"
         },
@@ -37,7 +37,7 @@
       },
       "history_window": {
         "title": "3 · Recorder history window",
-        "description": "Shown only when you have selected history entities. Current-state-only assistants do not need a window.\n\n[More details](https://github.com/MeyerDaniel/ha-entitypilot-openrouter/wiki/Context#recorder-time-range)",
+        "description": "Shown only when you have selected history entities. Current-state-only assistants do not need a window.\n\n[More details]({help_url})",
         "data": {
           "history_window": "Default Recorder history window"
         },
@@ -53,7 +53,7 @@
         "data_description": {
           "prompt": "Explain what the AI should analyze, how to use the selected entity states/history, and what to return. Home Assistant Jinja templates are rendered before the request."
         },
-        "description": "\n\n[More details](https://github.com/MeyerDaniel/ha-entitypilot-openrouter/wiki/Prompt)"
+        "description": "Define the analysis instructions for this task.\n\n[More details]({help_url})"
       },
       "response_format": {
         "title": "Response format · JSON Schema",
@@ -63,11 +63,11 @@
         "data_description": {
           "response_format": "Describe the exact JSON fields and value types the AI must return. This validates the response but does not grant permission to change Home Assistant entities."
         },
-        "description": "\n\n[More details](https://github.com/MeyerDaniel/ha-entitypilot-openrouter/wiki/Response-Schema)"
+        "description": "Describe the structured JSON response expected from the AI.\n\n[More details]({help_url})"
       },
       "generation": {
         "title": "AI answer style and reasoning",
-        "description": "Choose which AI-generation settings to send to OpenRouter. Each Include switch is independent. The slider/dropdown values are suggested starting points; a setting with its switch OFF is not sent. Supported settings vary by model.\n\n[More details](https://github.com/MeyerDaniel/ha-entitypilot-openrouter/wiki/Model-Selection)",
+        "description": "Choose which AI-generation settings to send to OpenRouter. Each Include switch is independent. The slider/dropdown values are suggested starting points; a setting with its switch OFF is not sent. Supported settings vary by model.\n\n[More details]({help_url})",
         "data": {
           "temperature_enabled": "Include Temperature in request",
           "temperature": "Temperature · consistency versus variety",
@@ -99,7 +99,7 @@
           "pricing": "Default: All. Display free and paid models, or limit the selection to one pricing category.",
           "model_list": "Default: Top 10. Show ten compatible high-usage models according to OpenRouter rankings, or all compatible models."
         },
-        "description": "\n\n[More details](https://github.com/MeyerDaniel/ha-entitypilot-openrouter/wiki/Model-Selection) | [Discover OpenRouter models](https://openrouter.ai/models)"
+        "description": "Choose the pricing tier and model list to search.\n\n[More details]({help_url}) | [Discover OpenRouter models]({model_catalog_url})"
       },
       "model": {
         "title": "Select a compatible AI model",
@@ -109,11 +109,11 @@
         "data_description": {
           "model": "Select the AI model that will produce the structured response. Only compatible models that support the enabled request parameters are offered."
         },
-        "description": "\n\n[More details](https://github.com/MeyerDaniel/ha-entitypilot-openrouter/wiki/Model-Selection) | [Discover OpenRouter models](https://openrouter.ai/models)"
+        "description": "Choose a model that supports the configured request parameters.\n\n[More details]({help_url}) | [Discover OpenRouter models]({model_catalog_url})"
       },
       "review": {
         "title": "Ask and Agent · Approval Process",
-        "description": "Choose Ask for read-only recommendations, or Agent for locally validated actions. In Agent mode, Human Approval waits for a person, while No Approval automatically submits permitted actions. Only a validated status=adjust response can propose actions.\n\n[Approval & Actions guide](https://github.com/MeyerDaniel/ha-entitypilot-openrouter/wiki/Action-Policy)",
+        "description": "Choose Ask for read-only recommendations, or Agent for locally validated actions. In Agent mode, Human Approval waits for a person, while No Approval automatically submits permitted actions. Only a validated status=adjust response can propose actions.\n\n[Approval & Actions guide]({help_url})",
         "data": {
           "agent_mode": "Mode",
           "approval_process": "Approval Process",
@@ -129,7 +129,7 @@
       },
       "execution": {
         "title": "Connection limits and retries",
-        "description": "Suggested defaults are filled in. They apply when the assistant actually calls OpenRouter, not to the value of Home Assistant sensor readings.\n\n[More details](https://github.com/MeyerDaniel/ha-entitypilot-openrouter/wiki/Operations#operational-settings)",
+        "description": "Suggested defaults are filled in. They apply when the assistant actually calls OpenRouter, not to the value of Home Assistant sensor readings.\n\n[More details]({help_url})",
         "data": {
           "connect_timeout": "Connection timeout (seconds)",
           "response_timeout": "Response timeout (seconds)",
@@ -145,7 +145,7 @@
       },
       "run_history": {
         "title": "Run History & Retention",
-        "description": "Keep a complete, per-agent file-backed archive of AI executions, original model requests, provider replies and approval events. Pending approvals have their own shorter timeout.\n\n[More details](https://github.com/MeyerDaniel/ha-entitypilot-openrouter/wiki/Operations#execution-history)",
+        "description": "Keep a complete, per-agent file-backed archive of AI executions, original model requests, provider replies and approval events. Pending approvals have their own shorter timeout.\n\n[More details]({help_url})",
         "data": {
           "run_history_retention_days": "Keep historical runs (days)"
         },
@@ -184,14 +184,14 @@
         },
         "data_description": {
           "name": "Give each agent a distinct purpose-based name, such as Bedroom heating or Climate assessment. EntityPilot is an independent community project, not the official OpenRouter integration.",
-          "base_url": "Endpoint for OpenRouter requests. Default: https://openrouter.ai/api/v1. Change only if using a compatible gateway.",
+          "base_url": "Endpoint for OpenRouter requests. Keep the prefilled default unless using a compatible gateway.",
           "api_token": "Secret OpenRouter API key. Stored by Home Assistant; not included in request-capture files."
         },
-        "description": "\n\n[More details](https://github.com/MeyerDaniel/ha-entitypilot-openrouter/wiki/Getting-Started#api-key)"
+        "description": "Enter a name and OpenRouter API key for this agent.\n\n[More details]({help_url})"
       },
       "current_states": {
         "title": "1 · Current-state entities",
-        "description": "Select entities whose latest Home Assistant state and attributes should be included in each request. You may leave this empty if you select one or more Recorder-history entities on the next page.\n\n[More details](https://github.com/MeyerDaniel/ha-entitypilot-openrouter/wiki/Context)",
+        "description": "Select entities whose latest Home Assistant state and attributes should be included in each request. You may leave this empty if you select one or more Recorder-history entities on the next page.\n\n[More details]({help_url})",
         "data": {
           "state_entities": "Current-state entities"
         },
@@ -201,7 +201,7 @@
       },
       "history_entities": {
         "title": "2 · Recorder history entities",
-        "description": "Choose entities for which every Recorder state record in a selected time window should be sent, along with their latest state. Leave empty to send only current states. At least one entity must be selected across these two pages.\n\n[More details](https://github.com/MeyerDaniel/ha-entitypilot-openrouter/wiki/Context)",
+        "description": "Choose entities for which every Recorder state record in a selected time window should be sent, along with their latest state. Leave empty to send only current states. At least one entity must be selected across these two pages.\n\n[More details]({help_url})",
         "data": {
           "history_entities": "Entities with full Recorder history"
         },
@@ -211,7 +211,7 @@
       },
       "history_window": {
         "title": "3 · Recorder history window",
-        "description": "Shown only when you have selected history entities. Current-state-only assistants do not need a window.\n\n[More details](https://github.com/MeyerDaniel/ha-entitypilot-openrouter/wiki/Context#recorder-time-range)",
+        "description": "Shown only when you have selected history entities. Current-state-only assistants do not need a window.\n\n[More details]({help_url})",
         "data": {
           "history_window": "Default Recorder history window"
         },
@@ -227,7 +227,7 @@
         "data_description": {
           "prompt": "Explain what the AI should analyze, how to use the selected entity states/history, and what to return. Home Assistant Jinja templates are rendered before the request."
         },
-        "description": "\n\n[More details](https://github.com/MeyerDaniel/ha-entitypilot-openrouter/wiki/Prompt)"
+        "description": "Define the analysis instructions for this task.\n\n[More details]({help_url})"
       },
       "response_format": {
         "title": "Response format · JSON Schema",
@@ -237,11 +237,11 @@
         "data_description": {
           "response_format": "Describe the exact JSON fields and value types the AI must return. This validates the response but does not grant permission to change Home Assistant entities."
         },
-        "description": "\n\n[More details](https://github.com/MeyerDaniel/ha-entitypilot-openrouter/wiki/Response-Schema)"
+        "description": "Describe the structured JSON response expected from the AI.\n\n[More details]({help_url})"
       },
       "generation": {
         "title": "AI answer style and reasoning",
-        "description": "Choose which AI-generation settings to send to OpenRouter. Each Include switch is independent. The slider/dropdown values are suggested starting points; a setting with its switch OFF is not sent. Supported settings vary by model.\n\n[More details](https://github.com/MeyerDaniel/ha-entitypilot-openrouter/wiki/Model-Selection)",
+        "description": "Choose which AI-generation settings to send to OpenRouter. Each Include switch is independent. The slider/dropdown values are suggested starting points; a setting with its switch OFF is not sent. Supported settings vary by model.\n\n[More details]({help_url})",
         "data": {
           "temperature_enabled": "Include Temperature in request",
           "temperature": "Temperature · consistency versus variety",
@@ -273,7 +273,7 @@
           "pricing": "Default: All. Display free and paid models, or limit the selection to one pricing category.",
           "model_list": "Default: Top 10. Show ten compatible high-usage models according to OpenRouter rankings, or all compatible models."
         },
-        "description": "\n\n[More details](https://github.com/MeyerDaniel/ha-entitypilot-openrouter/wiki/Model-Selection) | [Discover OpenRouter models](https://openrouter.ai/models)"
+        "description": "Choose the pricing tier and model list to search.\n\n[More details]({help_url}) | [Discover OpenRouter models]({model_catalog_url})"
       },
       "model": {
         "title": "Select a compatible AI model",
@@ -283,11 +283,11 @@
         "data_description": {
           "model": "Select the AI model that will produce the structured response. Only compatible models that support the enabled request parameters are offered."
         },
-        "description": "\n\n[More details](https://github.com/MeyerDaniel/ha-entitypilot-openrouter/wiki/Model-Selection) | [Discover OpenRouter models](https://openrouter.ai/models)"
+        "description": "Choose a model that supports the configured request parameters.\n\n[More details]({help_url}) | [Discover OpenRouter models]({model_catalog_url})"
       },
       "review": {
         "title": "Ask and Agent · Approval Process",
-        "description": "Choose Ask for read-only recommendations, or Agent for locally validated actions. In Agent mode, Human Approval waits for a person, while No Approval automatically submits permitted actions. Only a validated status=adjust response can propose actions.\n\n[Approval & Actions guide](https://github.com/MeyerDaniel/ha-entitypilot-openrouter/wiki/Action-Policy)",
+        "description": "Choose Ask for read-only recommendations, or Agent for locally validated actions. In Agent mode, Human Approval waits for a person, while No Approval automatically submits permitted actions. Only a validated status=adjust response can propose actions.\n\n[Approval & Actions guide]({help_url})",
         "data": {
           "agent_mode": "Mode",
           "approval_process": "Approval Process",
@@ -303,7 +303,7 @@
       },
       "execution": {
         "title": "Connection limits and retries",
-        "description": "Suggested defaults are filled in. They apply when the assistant actually calls OpenRouter, not to the value of Home Assistant sensor readings.\n\n[More details](https://github.com/MeyerDaniel/ha-entitypilot-openrouter/wiki/Operations#operational-settings)",
+        "description": "Suggested defaults are filled in. They apply when the assistant actually calls OpenRouter, not to the value of Home Assistant sensor readings.\n\n[More details]({help_url})",
         "data": {
           "connect_timeout": "Connection timeout (seconds)",
           "response_timeout": "Response timeout (seconds)",
@@ -326,10 +326,10 @@
         },
         "data_description": {
           "name": "Give each agent a distinct purpose-based name, such as Bedroom heating or Climate assessment. EntityPilot is an independent community project, not the official OpenRouter integration.",
-          "base_url": "Endpoint for OpenRouter requests. Default: https://openrouter.ai/api/v1. Change only if using a compatible gateway.",
+          "base_url": "Endpoint for OpenRouter requests. Keep the prefilled default unless using a compatible gateway.",
           "api_token": "Secret OpenRouter API key. Stored by Home Assistant; not included in request-capture files."
         },
-        "description": "\n\n[More details](https://github.com/MeyerDaniel/ha-entitypilot-openrouter/wiki/Getting-Started#api-key)"
+        "description": "Enter a name and OpenRouter API key for this agent.\n\n[More details]({help_url})"
       },
       "init": {
         "title": "Edit EntityPilot settings",
@@ -350,7 +350,7 @@
       },
       "run_history": {
         "title": "Run History & Retention",
-        "description": "Keep a complete, per-agent file-backed archive of AI executions, original model requests, provider replies and approval events. Pending approvals have their own shorter timeout.\n\n[More details](https://github.com/MeyerDaniel/ha-entitypilot-openrouter/wiki/Operations#execution-history)",
+        "description": "Keep a complete, per-agent file-backed archive of AI executions, original model requests, provider replies and approval events. Pending approvals have their own shorter timeout.\n\n[More details]({help_url})",
         "data": {
           "run_history_retention_days": "Keep historical runs (days)"
         },
@@ -377,15 +377,11 @@
   "services": {
     "ask": {
       "name": "Ask",
-      "description": "Execute the saved assistant configuration with optional relative or absolute historical window and request-capture override.",
+      "description": "Execute the saved assistant configuration, optionally overriding the Recorder history window. Direct user calls require administrator access.",
       "fields": {
         "config_entry_id": {
           "name": "Assistant",
           "description": "Target EntityPilot assistant configuration entry."
-        },
-        "prompt": {
-          "name": "Prompt override",
-          "description": "One-run instructions. Home Assistant Jinja templates are supported."
         },
         "window": {
           "name": "History window override",
@@ -398,10 +394,6 @@
         "end": {
           "name": "Absolute end",
           "description": "Timezone-aware ISO8601 end timestamp."
-        },
-        "capture_request": {
-          "name": "Capture outgoing request",
-          "description": "Save the complete request JSON and prompt locally without the API key."
         }
       }
     },
@@ -438,6 +430,24 @@
         },
         "proposal_id": {
           "name": "Proposal ID"
+        }
+      }
+    },
+    "decide": {
+      "name": "Decide individual proposed changes",
+      "description": "Administrator-only mixed approval of the current pending proposal. Supply one decision for each parameter.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Assistant",
+          "description": "Target EntityPilot assistant."
+        },
+        "proposal_id": {
+          "name": "Proposal ID",
+          "description": "Exact pending proposal to review."
+        },
+        "decisions": {
+          "name": "Decisions",
+          "description": "One approve or reject decision for each proposed parameter."
         }
       }
     }

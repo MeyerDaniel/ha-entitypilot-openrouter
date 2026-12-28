@@ -10,3 +10,4 @@
 - Native Marketplace metadata and validation workflows (the metadata file and upstream GitHub action retain their historical HACS names).
 - Native Marketplace installation docs and My Home Assistant install link, cloud connectivity classification, optional Recorder ordering, use only custom integration translations, and guard direct user-triggered agent execution/credit refresh against non-admin callers.
 - Native config-entry-only schema and corrected global error translations for approval and retention validation; added regression coverage.
+- Preserve configuration-dialog help URLs through native description placeholders, validate all translation strings and align action labels with current action metadata. GitHub Actions use Node.js 24-compatible releases.
